@@ -36,7 +36,22 @@ function getHumanChoice(){
 // console.log a string value representing win or loss and results
 // increment humanScore or computerScore 
 
-//function playRound(humanChoice, computerChoice){}
+function playRound(humanChoice, computerChoice){
+    let win = checkWin(humanChoice, computerChoice);
+    switch (win){
+        case "Draw":
+            console.log(`Draw!`);
+            break;
+        case true:
+            console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+            humanScore++;
+            break;
+        case false:
+            console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+            computerScore++;
+            break;
+    }
+}
 
 function checkWin(humanChoice, computerChoice){
     let choice = humanChoice.toLowerCase();

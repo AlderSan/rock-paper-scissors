@@ -1,5 +1,8 @@
 console.log("Hello World!");
 
+let humanScore = 0;
+let computerScore = 0;
+
 // rock paper scissors game
 // getComputerChoice() - randomly returns "rock", "paper", or "scissors"
 // math.random() to select

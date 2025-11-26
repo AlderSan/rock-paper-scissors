@@ -1,8 +1,5 @@
 console.log("Hello World!");
 
-let humanScore = 0;
-let computerScore = 0;
-
 // rock paper scissors game
 // getComputerChoice() - randomly returns "rock", "paper", or "scissors"
 // math.random() to select
@@ -39,18 +36,17 @@ function getHumanChoice(){
 function playRound(humanChoice, computerChoice){
     let win = checkWin(humanChoice, computerChoice);
     switch (win){
-        case "Draw":
+        case "draw":
             console.log(`Draw!`);
             break;
         case true:
             console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
-            humanScore++;
             break;
         case false:
             console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
-            computerScore++;
             break;
     }
+    return win;
 }
 
 function checkWin(humanChoice, computerChoice){
@@ -98,4 +94,36 @@ function checkWin(humanChoice, computerChoice){
             break;
     }
     return win;
+}
+
+function playGame() {
+    let humanSelection = undefined;
+    let computerSelection = undefined;
+    let round = undefined;
+    let humanScore = 0;
+    let computerScore = 0;
+    for (let i = 0; i < 5; i++){
+        humanSelection = getHumanChoice();
+        computerSelection = getComputerChoice();
+        round = playRound(humanSelection, computerSelection);
+        switch (round){
+            case "draw":
+                break;
+            case true:
+                humanScore++;
+                break;
+            case false:
+                computerScore++;
+                break;
+        }
+        console.log(`Human Score: ${humanScore}`);
+        console.log(`Computer Score: ${computerScore}`);
+    }
+    if (computerScore === humanScore){
+        console.log("It's a draw!");
+    } else if (computerScore > humanScore) {
+        console.log("You lose!");
+    } else {
+        console.log("You win!");
+    }
 }

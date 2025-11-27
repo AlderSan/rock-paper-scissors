@@ -50,44 +50,43 @@ function playRound(humanChoice, computerChoice){
 }
 
 function checkWin(humanChoice, computerChoice){
-    let choice = humanChoice.toLowerCase();
     let win = undefined;
         switch (computerChoice) {
         case "Rock":
-            switch (choice) {
-                case "rock":
+            switch (humanChoice) {
+                case "Rock":
                     win = "draw";
                     break;
-                case "paper":
+                case "Paper":
                     win = true;
                     break;
-                case "scissors":
+                case "Scissors":
                     win = false;
                     break;
             }
             break;
         case "Paper":
-            switch (choice) {
-                case "rock":
+            switch (humanChoice) {
+                case "Rock":
                     win = false;
                     break;
-                case "paper":
+                case "Paper":
                     win = "draw";
                     break;
-                case "scissors":
+                case "Scissors":
                     win = true;
                     break;
             }
             break;        
         case "Scissors":
-            switch (choice) {
-                case "rock":
+            switch (humanChoice) {
+                case "Rock":
                     win = true;
                     break;
-                case "paper":
+                case "Paper":
                     win = false;
                     break;
-                case "scissors":
+                case "Scissors":
                     win = "draw";
                     break;
             }

@@ -1,5 +1,8 @@
 console.log("Hello World!");
 
+let button = undefined;
+let roundContainer = document.querySelector("div.round");
+let scoreContainer = document.querySelector("div.score");
 // rock paper scissors game
 // getComputerChoice() - randomly returns "rock", "paper", or "scissors"
 // math.random() to select
@@ -16,16 +19,6 @@ function getComputerChoice(){
     }
 }
 
-// getHumanChoice
-// prompt player for choice
-// assume player will provide valid prompt at this time
-// test with console.log
-
-function getHumanChoice(){
-    let choice = prompt("What is your choice?");
-    return choice;
-}
-
 
 // playRound
 // parameters - humanChoice, computerChoice
@@ -35,14 +28,19 @@ function getHumanChoice(){
 
 function playRound(humanChoice, computerChoice){
     let win = checkWin(humanChoice, computerChoice);
+    let roundText = document.createElement("p");
+
     switch (win){
         case "draw":
+            roundText.innerText = `Draw!`;
             console.log(`Draw!`);
             break;
         case true:
+            roundText.innerText = `You win! ${humanChoice} beats ${computerChoice}.`;
             console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
             break;
         case false:
+            roundText.innerText = `You lose! ${computerChoice} beats ${humanChoice}.`;
             console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
             break;
     }

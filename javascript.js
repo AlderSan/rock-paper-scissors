@@ -1,8 +1,17 @@
 console.log("Hello World!");
 
-let button = undefined;
 let roundContainer = document.querySelector("div.round");
 let scoreContainer = document.querySelector("div.score");
+let playerScore = document.querySelector("span.playerScore");
+let computerScore = document.querySelector("span.computerScore");
+let roundText = document.querySelector("p.roundText");
+
+const buttons = document.querySelectorAll("button");
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+    playRound(button.id);
+    });
+});
 // rock paper scissors game
 // getComputerChoice() - randomly returns "rock", "paper", or "scissors"
 // math.random() to select
@@ -26,26 +35,40 @@ function getComputerChoice(){
 // console.log a string value representing win or loss and results
 // increment humanScore or computerScore 
 
-function playRound(humanChoice, computerChoice){
+function playRound(humanChoice){
+    let computerChoice = getComputerChoice();
     let win = checkWin(humanChoice, computerChoice);
-    let roundText = document.createElement("p");
-
     switch (win){
         case "draw":
-            roundText.innerText = `Draw!`;
+            roundText.innerText = `Draw! You both picked ${humanChoice}`;
             console.log(`Draw!`);
             break;
         case true:
             roundText.innerText = `You win! ${humanChoice} beats ${computerChoice}.`;
             console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+            playerScore.innerText = parseInt(playerScore.innerText) + 1;
             break;
         case false:
             roundText.innerText = `You lose! ${computerChoice} beats ${humanChoice}.`;
             console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+            computerScore.innerText = parseInt(computerScore.innerText) + 1;
             break;
-    }
-    return win;
+    };
+    if (parseInt(playerScore.innerText) === 5 || parseInt(computerScore.innerText) === 5){
+        announceWinner();
+    };
 }
+
+function announceWinner(){
+    let resultsText = document.createElement("h2");
+    scoreContainer.appendChild(resultsText);
+    if (parseInt(playerScore.innerText) === 5){
+        resultsText.innerText = "You won!";
+    } else {
+        resultsText.innerText = "You lost!";
+    }
+}   
+
 
 function checkWin(humanChoice, computerChoice){
     let win = undefined;
@@ -93,6 +116,9 @@ function checkWin(humanChoice, computerChoice){
     return win;
 }
 
+
+
+/*
 function playGame() {
     let humanSelection = undefined;
     let computerSelection = undefined;
@@ -123,4 +149,4 @@ function playGame() {
     } else {
         console.log("You win!");
     }
-}
+}*/
